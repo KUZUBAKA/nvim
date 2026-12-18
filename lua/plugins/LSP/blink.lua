@@ -12,6 +12,8 @@ return
     version = "*", -- use the latest stable version
    },
    build = "cargo build --release",
+   -- Roslyn が初期化される前に補完機能を登録する
+   ft = "cs",
    event = { "InsertEnter", "CmdlineEnter" },
    opts = {
    },

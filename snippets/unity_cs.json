@@ -1,0 +1,180 @@
+{
+ "Unity mono": {
+  "prefix": "mono",
+  "body": [
+   "using UnityEngine;",
+   "",
+   "public class ${TM_FILENAME_BASE} : MonoBehaviour",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "MonoBehaviour クラス"
+ },
+ "Unity awake": {
+  "prefix": "awake",
+  "body": [
+   "private void Awake()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "Awake"
+ },
+ "Unity start": {
+  "prefix": "start",
+  "body": [
+   "private void Start()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "Start"
+ },
+ "Unity update": {
+  "prefix": "update",
+  "body": [
+   "private void Update()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "Update"
+ },
+ "Unity fixedupdate": {
+  "prefix": "fixedupdate",
+  "body": [
+   "private void FixedUpdate()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "FixedUpdate"
+ },
+ "Unity lateupdate": {
+  "prefix": "lateupdate",
+  "body": [
+   "private void LateUpdate()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "LateUpdate"
+ },
+ "Unity onenable": {
+  "prefix": "onenable",
+  "body": [
+   "private void OnEnable()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnEnable"
+ },
+ "Unity ondisable": {
+  "prefix": "ondisable",
+  "body": [
+   "private void OnDisable()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnDisable"
+ },
+ "Unity ondestroy": {
+  "prefix": "ondestroy",
+  "body": [
+   "private void OnDestroy()",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnDestroy"
+ },
+ "Unity triggerenter": {
+  "prefix": "triggerenter",
+  "body": [
+   "private void OnTriggerEnter(Collider other)",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnTriggerEnter"
+ },
+ "Unity triggerenter2d": {
+  "prefix": "triggerenter2d",
+  "body": [
+   "private void OnTriggerEnter2D(Collider2D other)",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnTriggerEnter2D"
+ },
+ "Unity collisionenter": {
+  "prefix": "collisionenter",
+  "body": [
+   "private void OnCollisionEnter(Collision collision)",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnCollisionEnter"
+ },
+ "Unity collisionenter2d": {
+  "prefix": "collisionenter2d",
+  "body": [
+   "private void OnCollisionEnter2D(Collision2D collision)",
+   "{",
+   "\t$0",
+   "}"
+  ],
+  "description": "OnCollisionEnter2D"
+ },
+ "Unity serializefield": {
+  "prefix": "serializefield",
+  "body": [
+   "[SerializeField] private ${1:float} ${2:speed};$0"
+  ],
+  "description": "インスペクターに表示するフィールド"
+ },
+ "Unity log": {
+  "prefix": "log",
+  "body": [
+   "Debug.Log(${1:\"message\"});$0"
+  ],
+  "description": "Debug.Log"
+ },
+ "Unity logwarn": {
+  "prefix": "logwarn",
+  "body": [
+   "Debug.LogWarning(${1:\"message\"});$0"
+  ],
+  "description": "Debug.LogWarning"
+ },
+ "Unity logerror": {
+  "prefix": "logerror",
+  "body": [
+   "Debug.LogError(${1:\"message\"});$0"
+  ],
+  "description": "Debug.LogError"
+ },
+ "Unity getcomponent": {
+  "prefix": "getcomponent",
+  "body": [
+   "GetComponent<${1:Transform}>()$0"
+  ],
+  "description": "コンポーネントの取得"
+ },
+ "Unity coroutine": {
+  "prefix": "coroutine",
+  "body": [
+   "private System.Collections.IEnumerator ${1:Routine}()",
+   "{",
+   "\tyield return ${2:null};",
+   "\t$0",
+   "}"
+  ],
+  "description": "コルーチン"
+ }
+}

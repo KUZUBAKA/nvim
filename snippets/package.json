@@ -24,6 +24,12 @@
           "rust"
         ],
         "path": "./rust.json"
+      },
+      {
+        "language": [
+          "unity_cs"
+        ],
+        "path": "./unity_cs.json"
       }
     ]
   },

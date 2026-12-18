@@ -17,7 +17,20 @@ return {
 
   return { "lazydev", "lsp", "path", "snippets", "ripgrep" }
  end,
+ per_filetype = {
+  cs = { "lsp", "path", "snippets" },
+ },
  providers = {
+  snippets = {
+   opts = {
+    extended_filetypes = { unity_cs = { "cs" } },
+    get_filetype = function(ctx)
+     local ft = vim.bo[ctx.bufnr].filetype
+     if ft == "cs" and vim.b[ctx.bufnr].unity_project then return "unity_cs" end
+     return ft
+    end,
+   },
+  },
   buffer = {
    transform_items = function(_, items)
     return vim.tbl_filter(function(it) return it.label:match("[\128-\255]") == nil end, items)

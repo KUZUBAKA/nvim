@@ -1,6 +1,6 @@
 return {
  preset = "none",
- ["<Tab>"] = { "accept", "fallback" },
+ ["<Tab>"] = { "accept", "snippet_forward", "fallback" },
  ["<Down>"] = { "select_next", "fallback" },
  ["<Up>"] = { "select_prev", "fallback" },
  ["<C-k>"] = { "show" },

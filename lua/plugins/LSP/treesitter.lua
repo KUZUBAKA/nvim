@@ -26,7 +26,8 @@ return {
     "cpp",
    }
 
-   require("nvim-treesitter").install(install_filetypes)
+   -- C# の FileType は cs なので起動は after/ftplugin/cs.lua で行う
+   require("nvim-treesitter").install(vim.list_extend({ "c_sharp" }, install_filetypes))
 
    vim.api.nvim_create_autocmd("FileType", {
     pattern = install_filetypes,

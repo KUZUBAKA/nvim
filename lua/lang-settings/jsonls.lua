@@ -68,10 +68,10 @@ local list = {
  { "resource/items/items.json", { "**/*[Rr]esource*/**/items/**/*.json", "**/[Rr][Pp]*/**/items/**/*.json" } },
 }
 
-return function()
+return function(bedrock)
  local schemas = {}
 
- if #vim.fs.find("manifest.json", { path = vim.fn.getcwd(), limit = 1 }) > 0 then
+ if bedrock then
   for _, v in ipairs(list) do
    schemas[#schemas + 1] = { url = base .. v[1], fileMatch = v[2] }
   end

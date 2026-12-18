@@ -6,7 +6,12 @@ return {
    "neovim/nvim-lspconfig",
   },
   config = function()
+   local has_dotnet = vim.fn.executable("dotnet") == 1
    require("mason-lspconfig").setup({
+    -- Mason に他の C# サーバーが残っていても Roslyn だけを起動する
+    automatic_enable = {
+     exclude = has_dotnet and { "omnisharp", "csharp_ls" } or { "roslyn_ls" },
+    },
     ensure_installed = {
      "lua_ls",
      "jsonls",
@@ -24,15 +29,17 @@ return {
      "sqlls",
      "bashls",
      "fish_lsp",
+     has_dotnet and "roslyn_ls" or nil,
     },
    })
 
+   local bedrock = require("lang-settings.project").is_bedrock(vim.fn.getcwd())
    require("lang-settings.lua_ls")()
    require("lang-settings.yamlls")()
-   require("lang-settings.jsonls")()
+   require("lang-settings.jsonls")(bedrock)
    require("lang-settings.rust_analyzer")()
    require("lang-settings.emment_language_server")()
-   require("lang-settings.ts_ls")()
+   require("lang-settings.ts_ls")(bedrock)
    require("lang-settings.gdscript")()
    require("lang-settings.bedrock")()
 
@@ -73,16 +80,6 @@ return {
     "prettierd",
    },
   },
- },
- {
-  "mason-org/mason.nvim",
-  opts = {},
- },
- {
-  "b0o/SchemaStore.nvim",
- },
- {
-  "neovim/nvim-lspconfig",
  },
  {
   "mason-org/mason.nvim",
